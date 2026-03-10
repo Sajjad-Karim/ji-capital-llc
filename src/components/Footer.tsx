@@ -18,7 +18,7 @@ export const Footer = () => {
               </span>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-background/70">
-              Technology Solutions Provider committed to A2P 10DLC compliance and protecting your privacy.
+              Technology Solutions Provider committed to A2P 10DLC compliance
             </p>
           </div>
 

@@ -105,25 +105,31 @@ const PrivacyPolicy = () => {
                   </p>
                   <ul className="mt-5 space-y-4 text-muted-foreground">
                     <li>
-                      <strong className="text-foreground">Purpose:</strong> Messages are sent for {config.useCase}.
+                      <strong className="text-foreground">Purpose:</strong> Messages are sent as follow-up
+                      communications related to your property inquiry and other transactional or informational
+                      updates that you request.
                     </li>
                     <li>
-                      <strong className="text-foreground">No Third-Party Sharing:</strong> Mobile information will NOT 
-                      be shared with third parties for marketing or promotional purposes.
+                      <strong className="text-foreground">No Third-Party Sharing:</strong> Mobile information will NOT
+                      be shared with third parties for marketing. We do not sell or share your mobile number with
+                      third parties for marketing or promotional purposes.
                     </li>
                     <li>
-                      <strong className="text-foreground">Message Frequency:</strong> {config.messageFrequency}.
+                      <strong className="text-foreground">Message Frequency:</strong> Message frequency varies based
+                      on your property inquiry and ongoing engagement with our services.
                     </li>
                     <li>
                       <strong className="text-foreground">Costs:</strong> Message and data rates may apply. 
                       Please check with your mobile carrier for details.
                     </li>
                     <li>
-                      <strong className="text-foreground">Opt-Out:</strong> {getStopText()}. 
-                      You will receive a confirmation message when you opt out.
+                      <strong className="text-foreground">Opt-Out:</strong> Reply STOP to opt out of SMS
+                      communications at any time. {getStopText()} You will receive a confirmation message when you
+                      opt out.
                     </li>
                     <li>
-                      <strong className="text-foreground">Help:</strong> {getHelpText()}.
+                      <strong className="text-foreground">Help:</strong> Reply HELP for assistance with our SMS
+                      program. {getHelpText()}
                     </li>
                   </ul>
                 </div>

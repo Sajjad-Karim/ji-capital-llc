@@ -74,12 +74,14 @@ const Terms = () => {
 
                   <h3 className="mt-6 text-lg font-medium text-foreground">How to Opt Out</h3>
                   <p className="mt-2 text-muted-foreground">
-                    {getStopText()}. You will receive a confirmation message when you successfully opt out of our SMS service.
+                    Reply STOP to opt out of SMS communications at any time. {getStopText()} You will receive a
+                    confirmation message when you successfully opt out of our SMS service.
                   </p>
 
                   <h3 className="mt-6 text-lg font-medium text-foreground">How to Get Help</h3>
                   <p className="mt-2 text-muted-foreground">
-                    {getHelpText()} for assistance with our SMS service or any questions about our messaging program.
+                    Reply HELP for assistance with our SMS service or any questions about our messaging program.
+                    {` `}{getHelpText()}
                   </p>
                 </div>
 
@@ -120,7 +122,7 @@ const Terms = () => {
                 </div>
 
                 <h2 className="mt-12 font-display text-2xl font-medium text-foreground">
-                  4. Use of Service
+                  4. Prohibited Uses
                 </h2>
                 <p className="mt-4 text-muted-foreground">
                   You agree to use our services only for lawful purposes and in accordance with these Terms. You agree not to:

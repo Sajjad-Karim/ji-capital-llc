@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { config, formatFullAddress, getContactOptInLanguage } from "@/lib/config";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 
 const Contact = () => {
@@ -19,6 +19,7 @@ const Contact = () => {
     subject: "",
     message: "",
     smsConsent: false,
+    smsTermsConsent: false,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -35,7 +36,7 @@ const Contact = () => {
       return;
     }
 
-    if (!validateEmail(formData.email)) {
+    if (!formData.email.trim() || !validateEmail(formData.email)) {
       toast.error("Please enter a valid email address.");
       return;
     }
@@ -156,11 +157,11 @@ const Contact = () => {
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div className="space-y-2">
-                        <Label htmlFor="name" className="text-sm font-medium">Full Name *</Label>
+                        <Label htmlFor="name" className="text-sm font-medium">Name *</Label>
                         <Input
                           id="name"
                           type="text"
-                          placeholder="Your name"
+                          placeholder="Jane Doe"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           required
@@ -173,7 +174,7 @@ const Contact = () => {
                         <Input
                           id="email"
                           type="email"
-                          placeholder="you@example.com"
+                          placeholder="jane@example.com"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           required
@@ -184,11 +185,11 @@ const Contact = () => {
 
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div className="space-y-2">
-                        <Label htmlFor="phone" className="text-sm font-medium">Phone Number</Label>
+                        <Label htmlFor="phone" className="text-sm font-medium">Phone</Label>
                         <Input
                           id="phone"
                           type="tel"
-                          placeholder="(555) 123-4567"
+                          placeholder="+1 (555) 123-4567"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           className="h-11"
@@ -200,7 +201,7 @@ const Contact = () => {
                         <Input
                           id="subject"
                           type="text"
-                          placeholder="How can we help?"
+                          placeholder="Property inquiry"
                           value={formData.subject}
                           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                           className="h-11"
@@ -212,7 +213,7 @@ const Contact = () => {
                       <Label htmlFor="message" className="text-sm font-medium">Message *</Label>
                       <Textarea
                         id="message"
-                        placeholder="Tell us more about your inquiry..."
+                        placeholder="Hi, I would like to learn more about your services."
                         rows={5}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -224,33 +225,57 @@ const Contact = () => {
                     {/* Optional SMS Consent */}
                     <div className="rounded-lg border border-border bg-secondary/30 p-4">
                       <p className="mb-3 text-sm font-medium text-foreground">
-                        Optional: Subscribe to SMS Updates
+                        Optional: Opt in to SMS updates
                       </p>
-                      <div className="flex items-start gap-3">
-                        <Checkbox
-                          id="smsConsent"
-                          checked={formData.smsConsent}
-                          onCheckedChange={(checked) =>
-                            setFormData({ ...formData, smsConsent: checked === true })
-                          }
-                          className="mt-1"
-                          aria-describedby="sms-consent-description"
-                        />
-                        <Label 
-                          htmlFor="smsConsent" 
-                          id="sms-consent-description"
-                          className="text-sm leading-relaxed text-muted-foreground cursor-pointer"
-                        >
-                          {getContactOptInLanguage()} See our{" "}
-                          <Link to="/terms" className="font-medium text-accent hover:underline">
-                            Terms and Conditions
-                          </Link>{" "}
-                          and{" "}
-                          <Link to="/privacy-policy" className="font-medium text-accent hover:underline">
-                            Privacy Policy
-                          </Link>
-                          .
-                        </Label>
+                      <div className="space-y-3">
+                        <div className="flex items-start gap-3">
+                          <Checkbox
+                            id="smsConsent"
+                            checked={formData.smsConsent}
+                            onCheckedChange={(checked) =>
+                              setFormData({ ...formData, smsConsent: checked === true })
+                            }
+                            className="mt-1"
+                            aria-describedby="contact-sms-consent-description"
+                          />
+                          <Label
+                            htmlFor="smsConsent"
+                            id="contact-sms-consent-description"
+                            className="cursor-pointer text-sm leading-relaxed text-muted-foreground"
+                          >
+                            By checking, you are allowing to receive transactional/informational SMS communications
+                            regarding account notifications, customer care, etc, from {config.companyName}. Message
+                            frequency may vary. Message and data rates may apply. Reply HELP for help or STOP to
+                            opt-out.
+                          </Label>
+                        </div>
+
+                        <div className="flex items-start gap-3">
+                          <Checkbox
+                            id="smsTermsConsent"
+                            checked={formData.smsTermsConsent}
+                            onCheckedChange={(checked) =>
+                              setFormData({ ...formData, smsTermsConsent: checked === true })
+                            }
+                            className="mt-1"
+                            aria-describedby="contact-terms-consent-description"
+                          />
+                          <Label
+                            htmlFor="smsTermsConsent"
+                            id="contact-terms-consent-description"
+                            className="cursor-pointer text-sm leading-relaxed text-muted-foreground"
+                          >
+                            By checking, I accept the{" "}
+                            <Link to="/terms" className="font-medium text-accent hover:underline">
+                              Terms of Service
+                            </Link>{" "}
+                            and{" "}
+                            <Link to="/privacy-policy" className="font-medium text-accent hover:underline">
+                              Privacy Policy
+                            </Link>
+                            .
+                          </Label>
+                        </div>
                       </div>
                     </div>
 
